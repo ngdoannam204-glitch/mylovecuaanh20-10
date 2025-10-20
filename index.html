@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>My love của em </title>
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(to bottom right, #f8e8e4, #f3d9d0);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Times New Roman", serif;
+        overflow: hidden;
+        color: #3b2f2a;
+    }
+    .container { text-align: center; margin-top: 60px; }
+    .card {
+        width: 72%; max-width: 820px; margin: auto;
+        background: rgba(255,255,255,0.94);
+        padding: 34px; border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    h1 { font-size: 28px; color: #5a3d36; margin-bottom: 8px; }
+    .btn {
+        margin-top: 14px; padding: 10px 26px;
+        background: #c48b72; color: #fff; border: none;
+        border-radius: 20px; cursor: pointer; font-size: 16px;
+    }
+    .btn:hover { transform: translateY(-3px); transition: 0.18s; }
+    #message {
+        margin-top: 18px; text-align: left; font-size: 17px;
+        color: #3b2f2a; line-height: 1.7; display: none;
+        white-space: pre-line;
+    }
+    .signature {
+        margin-top: 20px;
+        font-size: 17px;
+        font-style: italic;
+        color: #4b3b32;
+        text-align: right;
+        display: none;
+    }
+    .plane { position: fixed; top: 10%; left: -120px; font-size: 36px;
+        animation: fly-plane 12s linear infinite; pointer-events: none; }
+    @keyframes fly-plane {
+        0% { left: -12%; }
+        100% { left: 112%; }
+    }
+    .luggage { position: fixed; bottom: 2%; left: -120px;
+        font-size: 32px; animation: move-luggage 15s linear infinite;
+        pointer-events: none; }
+    @keyframes move-luggage {
+        0% { left: -12%; }
+        100% { left: 112%; }
+    }
+    .sakura {
+        position: fixed; top: -8vh; color: #f3b6c4;
+        animation: fall linear forwards; opacity: 0.95; pointer-events: none;
+    }
+    @keyframes fall {
+        to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+    <div class="plane">✈️</div>
+    <div class="luggage">💼</div>
+
+    <div class="container">
+        <div class="card">
+            <h1>Gửi chị gái em yêu</h1>
+            <p>Nhấn để xem lời chúc dành cho chị…</p>
+            <button class="btn" onclick="showText()">💌 Xem lời chúc 💌</button>
+
+            <div id="message"></div>
+            <div id="signature" class="signature">
+                Anh Yêu Chị Nhiều, My Love,<br>— Em ♥
+            </div>
+        </div>
+    </div>
+
+<script>
+const messageText = `My Love Của Em,
+
+Nhân ngày Phụ nữ Việt Nam 20/10, em muốn gửi đến chị tất cả yêu thương và lòng biết ơn.
+Cảm ơn chị vì luôn dịu dàng, mạnh mẽ và là chỗ dựa bình yên cho em mỗi khi mệt mỏi.
+
+Dù cuộc sống có lúc áp lực và bận rộn, em vẫn mong chị luôn mỉm cười thật tươi,
+sống vui, sống khỏe và làm những điều khiến chị thấy hạnh phúc nhất.
+
+Chúc chị 20/10 thật nhiều hoa, nhiều yêu thương và luôn được trân trọng – 
+không chỉ hôm nay, mà là mỗi ngày trong năm. Vì với em, chị luôn là người tuyệt vời nhất.
+Chị sắp bước sang một hành trình mới – đến Nhật Bản học tập và làm việc. Em biết sẽ có những khó khăn, nhưng em tin rằng với nghị lực và trái tim ấm áp của chị, chị sẽ tỏa sáng ở bất cứ nơi đâu. Chúc chị luôn xinh đẹp, bình an, gặp được những điều tử tế và giữ mãi nụ cười. Mong những cánh hoa anh đào ngày chị đặt chân đến Nhật sẽ thay em nói rằng: “Chị đã làm rất tốt rồi, hãy sống thật hạnh phúc nhé!”.
+
+`;
+
+// Hiệu ứng hiện chữ
+function showText() {
+    const msg = document.getElementById('message');
+    const btn = document.querySelector('.btn');
+    btn.style.display = 'none';
+    msg.style.display = 'block';
+    typeText(messageText, msg, () => {
+        document.getElementById('signature').style.display = 'block';
+    });
+    startSakura();
+}
+
+function typeText(text, el, callback) {
+    let i = 0;
+    function typing() {
+        if (i < text.length) {
+            el.innerHTML += text[i];
+            i++;
+            setTimeout(typing, text[i-1] === '\n' ? 120 : 28);
+        } else { callback && callback(); }
+    }
+    typing();
+}
+
+function startSakura() {
+    if (window._snowing) return;
+    window._snowing = setInterval(() => {
+        const leaf = document.createElement('div');
+        leaf.className = 'sakura';
+        leaf.textContent = '🌸';
+        leaf.style.left = Math.random() * 100 + 'vw';
+        leaf.style.fontSize = (12 + Math.random()*18) + 'px';
+        leaf.style.animationDuration = (4 + Math.random()*4) + 's';
+        document.body.appendChild(leaf);
+        setTimeout(() => leaf.remove(), 9000);
+    }, 700);
+}
+</script>
+</body>
+</html>
